@@ -1,0 +1,35 @@
+{% extends "aspirar/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+  <h1>Projects</h1>
+  <a href="{{ url_for('main.new_project') }}" class="btn btn-primary">+ New Project</a>
+</div>
+
+{% if projects %}
+  {% for project in projects %}
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div>
+        <a href="{{ url_for('main.project_detail', project_id=project.id) }}"
+           style="font-size:1.1rem; font-weight:700; text-decoration:none; color:#1a1a2e;">
+          {{ project.name }}
+        </a>
+        {% if project.description %}
+        <p style="color:#64748b; font-size:0.9rem; margin-top:0.3rem;">{{ project.description }}</p>
+        {% endif %}
+      </div>
+      <span class="badge badge-{{ project.status }}">{{ project.status.replace('_', ' ') }}</span>
+    </div>
+    <div style="margin-top:0.75rem; font-size:0.85rem; color:#94a3b8;">
+      {{ project.task_count }} task{{ 's' if project.task_count != 1 else '' }}
+      &middot; created {{ project.created_at.strftime('%b %d, %Y') if project.created_at else '' }}
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="card empty">
+    <p>No projects yet. <a href="{{ url_for('main.new_project') }}">Create your first project.</a></p>
+  </div>
+{% endif %}
+{% endblock %}
